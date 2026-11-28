@@ -18,7 +18,7 @@ The [research archive](docs/research_archive/README.md) contains the earlier stu
 | Decision-based attack benchmark | [12](notebooks/research_archive/12_hsja_ttba_blackbox_benchmark.ipynb) |
 | VAE and energy-model studies | [13](notebooks/research_archive/13_vae_pca_attack_pilot.ipynb), [14](notebooks/research_archive/14_cifar_vae_tangent_attack.ipynb), [15](notebooks/research_archive/15_mnist_ebm_langevin.ipynb), [16](notebooks/research_archive/16_clean_mnist_ebm_vs_pca.ipynb) |
 
-## What I found
+## Results
 
 - On a synthetic torus, increasing the smoothing scale improved estimated-rank recovery but did not consistently improve tangent orientation at the true rank.
 - Independent-model agreement did not consistently predict tangent estimation error: adding it improved prediction MAE in only 6 of 16 model-family folds.
