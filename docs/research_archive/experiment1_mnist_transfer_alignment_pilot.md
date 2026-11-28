@@ -1,6 +1,6 @@
 # Experiment 1 — MNIST tangent-candidate gradient alignment (24-image pilot)
 
-**Status:** completed PILOT, 24 sampled MNIST digit-1 images; **not** a successful transfer attack. Summary transcribed from user-supplied Colab tables and figures on 2026-11-02. The original per-image output CSVs have not yet been imported. This file is a research record and is not a preprint or a claim of novel SOTA.
+**Status:** completed pilot, 24 sampled MNIST digit-1 images; **not** a successful transfer attack. Summary transcribed from the original Colab tables and figures on 2026-11-02. The original per-image output CSVs have not yet been imported. This is a preliminary experimental record.
 
 ## Question
 
@@ -59,7 +59,7 @@ Comparison is matched in *achieved L2*, **not L∞**: e.g. table reports full me
 
 **Unsupported:** geometry-conditioned attacks improve black-box fooling or semantic preservation. Observed ASR is essentially zero, and the full-space attack led in mean target-margin increase.
 
-**Proposed single follow-up gate (not yet completed):** with the existing frozen models and geometry, run a *predeclared*, matched L2 + L∞ bounded attack comparison with multiple steps (e.g., 10–20), a small fixed budget sweep, and larger held-out images. Assess paired target fooling and valid-semantic fooling, not only cosine. Do not tune method or noise scale on held-out targets. If still no advantage, report the negative transfer result and retain geometry conditioning only as a PhD hypothesis, not a preliminary success.
+**Proposed single follow-up gate (not yet completed):** with the existing frozen models and geometry, run a *predeclared*, matched L2 + L∞ bounded attack comparison with multiple steps (e.g., 10–20), a small fixed budget sweep, and larger held-out images. Assess paired target fooling and valid-semantic fooling, not only cosine. Do not tune method or noise scale on held-out targets. If no advantage is observed, geometry conditioning remains an open hypothesis.
 
 ## Reproduction
 
