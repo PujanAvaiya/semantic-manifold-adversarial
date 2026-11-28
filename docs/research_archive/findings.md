@@ -1,4 +1,4 @@
-# Consolidated findings — evidence, not promises
+# Consolidated findings
 
 **Evidence cutoff:** 2026-11-02. Numbers are drawn from the supplied run summaries and synthetic result CSVs. All findings below are preliminary and must be reported with their specific evaluation setting.
 
