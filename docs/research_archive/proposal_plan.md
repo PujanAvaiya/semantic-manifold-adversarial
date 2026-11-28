@@ -11,7 +11,7 @@ Data geometry learned independently of a victim classifier, when screened for re
 - Model-versus-smoothing diagnostics and quadrature audit.
 - Fit/calibration proxy selection and conservative error-bound feasibility.
 
-## Three remaining experiments (stop after these)
+## Remaining experiments
 
 ### A. Cross-model alignment and one-step transfer (currently running externally)
 
