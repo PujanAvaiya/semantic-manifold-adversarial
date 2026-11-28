@@ -1,125 +1,51 @@
 # Semantic Manifold Adversarial
 
-Research code and documentation for studying adversarial perturbations through the geometry of learned latent representations.
+This project studies whether the local geometry of learned data distributions provides useful information for adversarial robustness. I started with a convolutional VAE and a separate MNIST classifier, then investigated tangent and normal spaces, score-derived geometry, and the reliability of estimated directions.
 
-The project starts from an MNIST variational autoencoder (VAE) and a separate victim classifier, then studies whether local latent geometry—especially tangent/normal structure—can guide targeted perturbations that generalize beyond a single source example and eventually transfer across models.
+## Completed experiments
 
-## Experiment sequence
+The [research archive](docs/research_archive/README.md) contains the earlier studies, with [notebook index](docs/research_archive/notebook_index.md), [consolidated findings](docs/research_archive/findings.md), and [saved results](results/research_archive/).
 
-The geometry and transfer experiments are organized by stage. The experiment plan is in [`docs/research_roadmap.md`](docs/research_roadmap.md). The notebook-to-stage mapping is in [`docs/experiments.md`](docs/experiments.md).
+| Study | Notebook |
+| --- | --- |
+| Synthetic tangent recovery | [01](notebooks/research_archive/01_synthetic_tangent_recovery.ipynb) |
+| Noise-aware tangent selection | [02](notebooks/research_archive/02_noise_aware_tangent_selector.ipynb) |
+| Orientation reliability diagnostics | [04](notebooks/research_archive/04_orientation_reliability_diagnostics.ipynb) |
+| Independent training seeds | [05](notebooks/research_archive/05_independent_seed_followup.ipynb) |
+| Spectral error bounds | [06](notebooks/research_archive/06_spectral_error_bound_feasibility.ipynb) |
+| MNIST score geometry | [07](notebooks/research_archive/07_mnist_digit1_score_geometry.ipynb), [08](notebooks/research_archive/08_mnist_pixel_space_directions.ipynb) |
+| Dimension stress tests | [10](notebooks/research_archive/10_dimension_stress_benchmark.ipynb) |
+| Decision-based attack benchmark | [12](notebooks/research_archive/12_hsja_ttba_blackbox_benchmark.ipynb) |
+| VAE and energy-model studies | [13](notebooks/research_archive/13_vae_pca_attack_pilot.ipynb), [14](notebooks/research_archive/14_cifar_vae_tangent_attack.ipynb), [15](notebooks/research_archive/15_mnist_ebm_langevin.ipynb), [16](notebooks/research_archive/16_clean_mnist_ebm_vs_pca.ipynb) |
 
-## Eight-week plan
+## What I found
 
-```text
-Week 1  TNAR/ManiFool geometry, Jacobians, tangent/normal decomposition
-   ↓
-Week 2  Run current attack across many digit 1 samples + diagnostics
-   ↓
-Week 3  Fix only diagnosed problems:
-        adaptive neighbors / adaptive r / target alignment / relinearization
-   ↓
-Week 4  Remove labels and test self-supervised semantic neighbors
-   ↓
-Week 5  Deterministic transfer baselines + simple sampling around a*
-   ↓
-        promising?
-        ├── no  → do not build a learned distribution
-        └── yes ↓
-Week 6  Derive and test q_psi(a | z, t)
-   ↓
-Week 7  Surrogate ensemble + unseen architectures
-   ↓
-Week 8  Ablations, plots, failure analysis, determine actual contribution
-```
+- On a synthetic torus, increasing the smoothing scale improved estimated-rank recovery but did not consistently improve tangent orientation at the true rank.
+- Independent-model agreement did not consistently predict tangent estimation error: adding it improved prediction MAE in only 6 of 16 model-family folds.
+- A nearest-neighbor reference proxy correlated with true tangent error on the circle, ellipse and sphere, but not on the torus.
+- The earlier MNIST targeted PDPGD run reached the target class in 59 iterations for one input. This is a single-example white-box result, not evidence of transfer or hard-label query savings.
 
-## Current baseline
+These experiments motivated a more careful distinction between learning a data distribution and recovering geometric information useful to a classifier. The synthetic studies have known reference geometry; the MNIST experiments do not establish true tangent orientation or general transfer guarantees.
 
-The original exploratory notebook uses MNIST, a convolutional VAE with a 16-dimensional latent space, and a separate convolutional classifier. It contains reconstruction checks, latent extraction, KNN and cluster diagnostics, interpolation/smoothness experiments, targeted latent optimization, local PCA tangent-space experiments, sparse tangent experiments, boundary-crossing analysis, and warm-start experiments.
+See [consolidated findings](docs/research_archive/findings.md) for exact settings, numbers and qualifications.
 
-The original exploratory notebook has not yet been imported into `archive/`. Reusable implementations are in `src/`, with experiment notebooks in `notebooks/`.
+## Implementation
 
-## Repository layout
-
-```text
-semantic-manifold-adversarial/
-├── README.md
-├── requirements.txt
-├── .gitignore
-├── src/
-│   ├── models/
-│   │   ├── vae.py
-│   │   └── victim_cnn.py
-│   ├── latent_geometry/
-│   │   ├── latent_extraction.py
-│   │   ├── local_pca.py
-│   │   ├── tangent_space.py
-│   │   └── manifold_metrics.py
-│   ├── attacks/
-│   │   ├── latent_attack.py
-│   │   ├── tangent_attack.py
-│   │   ├── sparse_tangent_attack.py
-│   │   └── pdpgd.py
-│   └── evaluation/
-│       ├── metrics.py
-│       └── visualization.py
-├── notebooks/
-│   ├── 01_train_vae.ipynb
-│   ├── 02_validate_latent_space.ipynb
-│   ├── 03_geometry_jacobian_tangent_normal.ipynb
-│   ├── 04_multi_source_attack_diagnostics.ipynb
-│   ├── 05_adaptive_geometry_ablation.ipynb
-│   ├── 06_self_supervised_neighbor_retrieval.ipynb
-│   ├── 07_deterministic_transfer_baselines.ipynb
-│   ├── 08_sampling_around_optimal_direction.ipynb
-│   ├── 09_learned_direction_distribution.ipynb
-│   ├── 10_surrogate_ensemble_transfer.ipynb
-│   ├── 11_unseen_architecture_transfer.ipynb
-│   └── 12_ablation_failure_analysis.ipynb
-├── docs/
-│   ├── problem_formulation.md
-│   ├── vae_and_latent_space.md
-│   ├── manifold_geometry.md
-│   ├── attack_method.md
-│   ├── research_roadmap.md
-│   ├── experiments.md
-│   └── results.md
-├── figures/
-├── checkpoints/
-│   └── README.md
-└── archive/
-    └── README.md
-```
-
-## Stage gates
-
-The experiment sequence has three evaluation checkpoints:
-
-1. **Week 2 → Week 3:** only failures observed in the multi-source diagnostics justify adaptive geometry.
-2. **Week 4:** label-free semantic neighborhoods must be good enough to support the geometry before the project can claim reduced supervision.
-3. **Week 5 → Week 6:** implement `q_psi(a | z,t)` only if deterministic transfer plus simple sampling indicates that a useful transferable direction distribution exists.
-
-## Setup
+`src/` contains VAE and CNN models, local PCA and tangent-space routines, attack implementations and evaluation utilities. The [experiment mapping](docs/experiments.md) and [roadmap](docs/research_roadmap.md) document the planned sequence. Several numbered notebooks outside the research archive are experiment templates, not completed runs.
 
 ```bash
 git clone https://github.com/PujanAvaiya/semantic-manifold-adversarial.git
 cd semantic-manifold-adversarial
-python -m venv .venv
-source .venv/bin/activate  # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
-MNIST is downloaded by `torchvision` when the training/validation notebooks are run.
+Start with the archive notebooks and consult the [reproduction notes](docs/research_archive/reproduction.md). MNIST is downloaded through torchvision in the relevant notebooks. Some experiments require earlier checkpoints or saved artifacts.
 
-## Reproducibility policy
+## Related work
 
-- Large model checkpoints and generated datasets are not committed directly to Git.
-- Stable model and geometry code belongs in `src/`.
-- Notebooks contain experiment configuration, execution, diagnostics, plots, and interpretation—not duplicate model definitions.
-- Every experiment states its baseline, changed variable, metrics, stopping rule, and failure cases.
-- Per-sample results should be saved in machine-readable form before aggregate plotting.
-- The exact original exploratory notebook must remain unchanged when copied into `archive/`.
-- The final research contribution will be determined from the ablations and failure analysis, not selected in advance.
+[Generative Class Geometry and Classifier Boundary Prediction](https://github.com/PujanAvaiya/Synthetic-Data-Boundary-Alignment-) is a separate study of whether independently fitted class distributions can predict hard-label classifier boundary crossings.
 
 ## Status
 
-Core model and geometry code, documentation, and experiment entry points are available. Several staged experiments remain placeholders.
+Exploratory research archive. The available results do not establish a general-purpose transferable adversarial attack or a certified geometry estimator.
+
