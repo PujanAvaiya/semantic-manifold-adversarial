@@ -1,6 +1,6 @@
 # Research notebook index (inventory snapshot)
 
-**Status as of 2026-11-02.** GitHub import copies have notebook outputs/execution state cleared. The originals remain in the user's file library and, where applicable, in Google Drive. This inventory does **not** imply that every file was fully executed or that its results are validated.
+**Status as of 2026-11-02.** GitHub import copies have notebook outputs/execution state cleared. The original notebook files are retained separately, including in Google Drive where applicable. This inventory does **not** imply that every file was fully executed or that its results are validated.
 
 ## Reviewed research notebooks committed on this branch
 
@@ -152,4 +152,4 @@ These scripts are available in the Library but were not automatically published.
 
 - Raw per-point tables (e.g. full multiseed 8MB diagnostics), trained models and checkpoints, runtime caches and raw MNIST data are excluded from this branch.
 - Colab files that exist **only** in another Gmail's Google Drive cannot be enumerated from here; use that account's Download .ipynb and upload the exports for review.
-- Real transfer alignment output from the currently running new notebook is **not yet imported**. Do not report it as a completed experimental result.
+- Real transfer alignment output from the currently running new notebook is **not yet imported**. The corresponding experiment cannot be verified from this repository.
