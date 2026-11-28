@@ -1,8 +1,8 @@
-# Research archive — score geometry → black-box adversarial transfer
+# Research archive: score geometry and black-box transfer
 
 **Status (2026-11-02):** consolidated experimental record covering score geometry and black-box transfer, alongside the earlier latent-VAE experiments.
 
-## The scientific question
+## Research question
 
 Can independently learned, **reliability-aware local data geometry** improve the semantic validity and cross-model transfer of surrogate-trained, target-query-free adversarial examples?
 
@@ -18,11 +18,11 @@ The work has two distinct stages:
 - [Experiment plan](proposal_plan.md): exact go/no-go tests
 - [Reproduction and data provenance](reproduction.md): requirements, paths, run protocols
 
-## Repository rules
+## Reproducibility and scope
 
 - Preserve original code, study stages and prior results; no silent replacement of historical notebooks.
 - Commit *code and small aggregate evidence* only. Exclude raw data, pretrained weights, credentials, personal information, Drive dumps and enormous per-point CSVs.
-- Where an experiment has only a smoke test or a draft notebook, mark it **NOT EXECUTED ON REAL DATA**.
+- Where an experiment has only a smoke test or a draft notebook, identify it as a draft or smoke test.
 - Ground-truth synthetic geometry may be used for audit and supervised diagnostics; it is **not available on real MNIST**.
 - Estimated-rank and oracle-rank tangent errors are different metrics. A good estimate of intrinsic dimension is **not** a tangent-orientation guarantee.
 - Publication/novelty claims require comparison with current prior work. These notebooks do not establish state-of-the-art performance.
